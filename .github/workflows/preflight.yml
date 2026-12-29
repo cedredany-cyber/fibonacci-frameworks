@@ -1,0 +1,26 @@
+# Manual preflight for one fixed source revision. No registry submission.
+name: Fibonacci Palomar full preflight
+on:
+  workflow_dispatch:
+    inputs:
+      responsible:
+        description: "I am a responsible author or maintainer of this formalisation"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    if: inputs.responsible && github.ref == 'refs/heads/main' && github.repository == 'cedredany-cyber/fibonacci-frameworks'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: cedredany-cyber/fibonacci-frameworks
+      commit: "bb6d6cf681d69965c5230d431a8b3e50335b82a9"
+      pipeline_commit: "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8"
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
