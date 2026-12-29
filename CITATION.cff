@@ -1,14 +1,14 @@
 cff-version: 1.2.0
-message: "Please cite Daniel Kanaan’s paper for the theorem. For verification, also cite the Lean supplement v1.0.0 and report any changes."
+message: "Please cite Daniel Kanaan’s paper for the theorem. For verification, also cite the Lean port and its exact commit and report any changes."
 type: software
-title: "Vertex splits attaining a Fibonacci count of real frameworks in dimensions d ≥ 3 — Lean supplement"
+title: "Vertex splits attaining a Fibonacci count of real frameworks in dimensions d ≥ 3 — Lean port for Palomar"
 authors:
   - family-names: Kanaan
     given-names: Daniel
     orcid: "https://orcid.org/0009-0006-5641-1345"
-version: "1.0.0"
-abstract: "Lean 4.36.0 supplement to Hexagon 2612.11401v1. Daniel Kanaan directed the work. OpenAI’s ChatGPT and Codex developed the proofs, code and manuscript."
-repository-code: "https://github.com/cedredany-cyber/fibonacci-frameworks"
+license: CC-BY-NC-SA-4.0
+abstract: "Lean 4.36.0 port of the real-count and length-locus statements of Hexagon 2612.11401v1. Daniel Kanaan directed the work. OpenAI’s ChatGPT and Codex developed the proofs, code and manuscript."
+repository-code: "https://github.com/cedredany-cyber/fibonacci-frameworks/tree/palomar"
 preferred-citation:
   type: generic
   title: "Vertex splits attaining a Fibonacci count of real frameworks in dimensions d ≥ 3"

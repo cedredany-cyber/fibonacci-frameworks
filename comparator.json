@@ -1,0 +1,12 @@
+{
+  "challenge_module": "FibChallenge",
+  "solution_module": "FibSolution",
+  "theorem_names": [
+    "FibAffine.Canonical.fibonacci_count"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,189 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: "Fibonacci counts of regular real frameworks under vertex splitting"
+  description: >-
+    How many distinct shapes of a labelled bar framework can one set of positive
+    lengths produce? Starting from the octahedron, a finite binary word w
+    prescribes a sequence of vertex splits. Join the resulting graph to a clique
+    of d − 3 new vertices, where d ≥ 3. The graph has N = 6 + |w| + d − 3
+    vertices and dN − d(d + 1)/2 edges. For each such graph the largest
+    number of regular injective realisations in Euclidean d-space for one
+    length assignment is 2^(N − d) F_(N − d), with F_0 = 0, F_1 = 1 and
+    F_(j + 2) = F_(j + 1) + F_j. We identify translations and rotations.
+    Mirror images of full-dimensional configurations count separately.
+    The quotient is finite for every assignment of squared edge data.
+    All maximizing positive length vectors form a nonempty open set containing
+    a vector of pairwise distinct positive integers. For nine vertices in
+    dimension three the maximum is 512 classes.
+  authors: ["Daniel Kanaan"]
+  responsible_maintainers: ["Daniel Kanaan"]
+  license: CC-BY-NC-SA-4.0
+
+classification:
+  arxiv: [math.MG, math.CO]
+  msc2020: ["52C25"]
+
+sources:
+  - title: "Vertex splits attaining a Fibonacci count of real frameworks in dimensions d ≥ 3"
+    authors: ["Daniel Kanaan"]
+    id: "https://hexagonmath.org/2612.11401v1"
+    type: paper
+    location: "Theorem 1 in §1.1, proof in §§2–6 and Appendix A, correspondence in §7"
+    relationship: formalizes
+    author_endorsement: participated
+    license: "HEX NOAI 1.0"
+    note: >-
+      The paper and the original Lean development are parts of the same
+      research project. This port singles out the real count and its basic
+      cardinality statements. The article retains its own licence.
+  - title: "The d-dimensional realisation number of a rigid graph"
+    authors: ["S. Dewar", "A. Nixon", "B. Smith"]
+    id: "https://arxiv.org/abs/2602.20766v2"
+    type: paper
+    location: "Theorem 4.13, cited as [4] in the source preprint"
+    relationship: background
+    note: >-
+      The doubling result for vertex splits provides a comparison. The present
+      proof constructs common lengths for the extra continuations of aligned
+      parents and counts classes modulo direct motions.
+  - title: "On the multihomogeneous Bézout bound on the number of embeddings of minimally rigid graphs"
+    authors: ["E. Bartzos", "I. Z. Emiris", "J. Schicho"]
+    id: "https://doi.org/10.1007/s00200-020-00447-7"
+    type: paper
+    location: "Theorem 3, cited as [5] in the source preprint"
+    relationship: background
+    note: >-
+      The endpoint assignment interpretation motivates the upper bound.
+      The proof development establishes the degree estimate it needs.
+  - title: "Combien existe-t-il d'octaèdres dont les longueurs des arêtes sont données ?"
+    authors: ["A. Bellido", "J.-P. Dedieu", "J.-C. Yakoubsohn"]
+    id: "https://doi.org/10.1007/BF02825276"
+    type: paper
+    location: "Page 67, cited as [14] in the source preprint"
+    relationship: background
+    note: >-
+      The octahedral count with reflections separated was known. The iteration
+      uses a particular seed with additional alignments.
+  - title: "Construction of planar 4-connected triangulations"
+    authors: ["G. Brinkmann", "C. Larson", "J. Souffriau", "N. Van Cleemput"]
+    id: "https://doi.org/10.26493/1855-3974.459.c4d"
+    type: paper
+    location: "Figure 1, cited as [16] in the source preprint"
+    relationship: background
+    note: >-
+      The local operation is O₄. A rule for updating the ordered pivot specifies
+      which sequences of these operations belong to the family.
+
+related_formalizations:
+  - id: "https://github.com/cedredany-cyber/fibonacci-frameworks/releases/tag/v1.0.0"
+    relationship: adapts
+    note: >-
+      Port of Daniel Kanaan's own companion Kanaan-Fibonacci-Lean-v1.zip
+      (SHA-256 3ceb85a3e026d332737d0495bc7797850e5076bc1ef4c1731784979d7991d11b).
+      The same archive can be reconstructed from the Hexagon v1 sources.
+      Its full theorem is FibAffine.Canonical.paper in Lean/Referee.lean.
+      This project carries the 120 local proof modules with changes for the
+      Lean module system and adds a separate statement and solution for
+      Comparator. The only direct external Lean package is Mathlib.
+  - id: "https://github.com/cedredany-cyber/spatial-rigidity-v4"
+    relationship: other
+    note: >-
+      The earlier spatial study by the same author (Hexagon 2612.05997v2)
+      reported 160 classes for an eight-vertex example. The comparison in
+      §1.2 of the Fibonacci paper concerns that count. The ten-vertex count 1,664 in this family does
+      not resolve the different tetrahedron-based graph called G1664.
+
+status:
+  scope: >-
+    The selected statement concerns every finite word in D and E, including
+    the empty word, and every natural d ≥ 3. In the paper's labels take
+    vertices 0 through 5, omitting edges 05, 14 and 23 from the complete graph.
+    Begin with (A,B,C,D,E) = (0,1,4,2,3). For letter E interchange D and E
+    first. For letter D keep their order. Delete AD, append a vertex Y adjacent
+    to A,B,C,D and continue with (Y,A,D,B,C). The final join adds d − 3
+    mutually adjacent vertices linked to every old vertex. At d = 3 it adds
+    no vertices. The maximum is taken separately for each labelled graph.
+    Different graphs may have different maximizing length vectors.
+    No genericity or given witness is assumed. The count excludes collisions
+    and singular realisations. The only permitted logical axioms are listed
+    below. The proof uses classical choice and the result is existential.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI ChatGPT and Codex"
+      tool_setup: >-
+        Under Daniel Kanaan's direction, ChatGPT and Codex developed the
+        constructions and proofs, wrote the Lean code and checking scripts,
+        ran the original checks, compared the literature and drafted the
+        paper. The original archive records Lean 4.36.0 and Mathlib v4.36.0.
+      prompting_notes: >-
+        Daniel asked to generalize from individual examples, to use one
+        common metric for the counted realisations of each graph, to search
+        for counterexamples and to formally verify the result.
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex adapted the existing files for the module system, Lake and the
+        proposed Comparator check, and prepared the metadata and workflow.
+  notes: >-
+    Daniel Kanaan conceived and directed the project and is responsible for
+    the formalisation. Exact model revisions for the original work are not
+    identified in the released materials.
+
+fidelity:
+  divergences: >-
+    The selected statement is a restriction of the companion's theorem.
+    It omits the separate minimal-rigidity clause and the conclusion that the
+    pinned projective system has exactly the stated number of roots, all simple,
+    real, affine and injective, in every compatible frame. It makes no claim of
+    optimality among all graphs, classification up to graph isomorphism,
+    worldwide priority or independent verification of the informal paper.
+
+review:
+  status: unchecked
+  notes: >-
+    No independent review is claimed. Daniel reported partial human
+    verification and understanding of the article. The v1.0.0 archive
+    records compilation of 120 modules and replay of 2,489 declarations
+    with Lean's own kernel. Those checks belong to the original project.
+    In the port, the target theorem was built with the three listed axioms.
+    The separate statement file contains a single placeholder marking the
+    challenge. It is excluded from the solution count. The solution export
+    passed separate local checks by con-ron, leanchecker and NanoDa.
+    Local checks do not constitute a Palomar report.
+
+alignment:
+  namespace: FibAffine.Canonical
+  statements:
+    - source: "Hexagon 2612.11401v1, Theorem 1, real count and maximizing lengths, §§1, 7"
+      lean: FibAffine.Canonical.fibonacci_count
+      module: FibSolution
+      status: formalized
+      note: >-
+        With k = d − 3, the vertex and edge cardinalities give N = 6 + |w| + k
+        and 2|E| + d(d + 1) = 2dN. The edge list has no repetitions and each
+        pair is written with the larger index first. The endpoint map G must
+        agree with every listed pair, so it cannot change the graph.
+        Section 7 maps paper labels 0,1,2,3,4,5 to
+        5,0,1,3,4,2, leaving later labels fixed. A placement assigns pairwise
+        distinct real points. Regularity means that the half derivative of
+        the squared edge measurement map is onto, which is equivalent to
+        rank |E| for the full derivative. The equivalence relation uses a
+        translation and a dot-product-preserving matrix of determinant one.
+        Finiteness holds for each real edge vector q interpreted as squared
+        data, including inconsistent data with empty fibre. IsGreatest ranges
+        over counts with q_e = l_e^2 for a single vector of strictly positive
+        lengths l. It asserts both the uniform bound and attainment. The
+        finite quotient makes Nat.card the actual class count. The set
+        bestLengths of all maximizing positive length vectors is nonempty
+        and open in the product topology on real edge data. It contains a
+        vector of pairwise distinct positive integers. This is an existence
+        claim with no bound here on the size of those integers.
+
+acknowledgements: "Lean and Mathlib contributors."
