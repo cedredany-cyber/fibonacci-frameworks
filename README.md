@@ -1,5 +1,9 @@
 # Vertex splits attaining a Fibonacci count of real frameworks in dimensions d ≥ 3
 
+[Hexagon 2612.11401v1](https://hexagonmath.org/2612.11401v1) · [PDF](2612.11401v1.pdf) · [Source ZIP](2612.11401v1.zip) · [BibTeX](2612.11401v1.bib) · [SHA-256](SHA256-HEXAGON.txt)
+
+The PDF and source archive reproduce the public Hexagon files. The [record](https://hexagonmath.org/2612.11401v1) documents AI use, human review and distribution terms (HEX NOAI 1.0). No additional licence is granted for these files. Run `sha256sum -c SHA256-HEXAGON.txt` from this directory to verify both files.
+
 **Daniel Kanaan** · [ORCID 0009-0006-5641-1345](https://orcid.org/0009-0006-5641-1345) · [Français](README.fr.md)
 
 How many configurations can one set of bar lengths produce? Start with the octahedron, apply the paper’s sequence of vertex splits, then take the join with a clique on $d-3$ vertices. For each resulting labelled graph on $N$ vertices in dimension $d\ge 3$, the maximum number of regular, injective realisations is
